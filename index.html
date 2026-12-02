@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Toby Fox Central</title>
-  <link rel="apple-touch-icon" sizes="180x169" href="IMG_0283.png">
+  <title>DELTARUNE</title>
+  <link rel="apple-touch-icon" sizes="180x169" href="/apple-touch-icon.png">
   <link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/ByAlvaro19/deltarune/icons/soul.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ByAlvaro19/deltarune/style.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -24,13 +24,6 @@
 
   ::-webkit-scrollbar {
     display: none;
-  }
-
-  /* Allow scrolling if the extra rows exceed screen height on smaller screens */
-  body {
-    height: auto;
-    min-height: 100vh;
-    padding: 20px 0;
   }
 
   .deactivation-warning {
@@ -134,17 +127,16 @@
     <div id="notice-container"></div>
 
     <div class="menu">
-      <a href="javascript:loadChapter('ut')" class="row">
+      <a href="javascript:loadChapter(ut)" class="row">
         <span class="chapter">UNDERTALE</span>
         <span class="title">The Underground</span>
-        <img src="/icons/UT.png" alt="Undertale">
+        <img src="./icons/UT.png">
       </a>
-      <a href="javascript:loadChapter('uty')" class="row">
+      <a href="javascript:loadChapter(uty)" class="row">
         <span class="chapter">UT YELLOW</span>
         <span class="title">Clover's Journey</span>
-        <img src="/icons/UTY.png" alt="Undertale Yellow">
+        <img src="./icons/UTY.png">
       </a>
-
       <a href="javascript:loadChapter(1)" class="row">
         <span class="chapter">CHAPTER 1</span>
         <span class="title">The Beginning</span>
@@ -203,7 +195,25 @@
 
   <div id="loader-screen"><p>Launching...</p></div>
   <iframe id="game-frame"></iframe>
-  
+
+  <div id="hud-layer">
+      <div id="dpad-group" class="touch-group draggable" data-save-id="dpad">
+          <div class="dpad-container" id="dpad-touch-zone">
+              <div id="up" class="dpad-btn">▲</div>
+              <div id="down" class="dpad-btn">▼</div>
+              <div id="left" class="dpad-btn">◀</div>
+              <div id="right" class="dpad-btn">▶</div>
+          </div>
+      </div>
+      <div id="btn-z" class="touch-group draggable" data-save-id="z-btn"><div class="btn game-btn" data-key="z">Z</div></div>
+      <div id="btn-x" class="touch-group draggable" data-save-id="x-btn"><div class="btn game-btn" data-key="x">X</div></div>
+      <div id="btn-c" class="touch-group draggable" data-save-id="c-btn"><div class="btn game-btn" data-key="c">C</div></div>
+  </div>
+
+  <div id="settings-bar">
+      <button id="settings-toggle">Mobile Settings</button>
+  </div>
+
   <div id="settings-panel">
       <div style="margin-bottom:15px"><label>Opacity</label><input type="range" id="opacity-slider" min="0.05" max="1" step="0.05" style="width:100%"></div>
       <div style="margin-bottom:15px"><label>Size</label><input type="range" id="size-slider" min="0.5" max="3.0" step="0.1" style="width:100%"></div>
